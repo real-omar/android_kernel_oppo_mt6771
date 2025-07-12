@@ -1208,7 +1208,9 @@ out_image:
 	} else {
 		prog = orig_prog;
 	}
-
+	if (!image || !prog->is_func || extra_pass) {
+		if (image)
+			bpf_prog_fill_jited_linfo(prog, addrs);
 out_addrs:
 	kfree(addrs);
 out:
